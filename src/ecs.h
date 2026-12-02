@@ -5,7 +5,8 @@
 namespace xpshare {
 
 // Offset of the entity table in the ECS world, as the game's own entity helper reads it
-// (0x828 up to build 26083076, 0x830 in 26430253). Set once before the hooks go in.
+// (0x828 up to build 26083076, 0x830 in 26430253, 0x838 in 27054986). Set once before the hooks
+// go in.
 void set_entity_table_offset(uint32_t offset);
 
 // Entity id that an ECS system is visiting right now, read like the game's FUN_140653a80:

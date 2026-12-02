@@ -18,8 +18,11 @@ struct Targets {
     // (r15d = amount, edi = receiver entity id, r12 = index in the kill's receiver list).
     uintptr_t combat = 0;
     // Offset of the entity table in the ECS world, read from the game's entity helper
-    // (FUN_140653a80 in 25988414): 0x828 up to 26083076, 0x830 in 26430253.
+    // (FUN_140653a80 in 25988414): 0x828 up to 26083076, 0x830 in 26430253, 0x838 in 27054986.
     uint32_t entity_table = 0;
+    // Offset of the digging player's entity id in the mining function's context, read from the
+    // game's own code: 0x14c up to 26430253, 0x13c in 27054986.
+    uint32_t mining_entity = 0;
     uintptr_t entity_helper = 0;  // where that helper is (for the selftest)
     const char* build = nullptr;  // label of the recognised server build, e.g. "26083076"
 };

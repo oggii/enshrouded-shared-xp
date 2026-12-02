@@ -24,6 +24,7 @@ constexpr Build kBuilds[] = {
     {1792148062, 0x1dcf000, "25988414"},  // 16 Oct 2026, Game Version SVN 1269579
     {1792507668, 0x1dd1000, "26083076"},  // 20 Oct 2026
     {1793791038, 0x1dde000, "26430253"},  // early November 2026
+    {1796113531, 0x1dfd000, "27054986"},  // 1 Dec 2026
 };
 
 // Patterns are hex bytes; "??" matches anything (used for call targets and rip-relative
@@ -53,11 +54,19 @@ constexpr const char* kGrantSystemCall =
 
 // The game's entity helper (FUN_140653a80 in 25988414): id = [[world + disp32] + (index-1)*16].
 // The displacement is where the ECS world keeps its entity table; it moved from 0x828 to 0x830
-// in build 26430253, so it is read from here instead of being fixed in the code.
+// in build 26430253 and to 0x838 in 27054986, so it is read from here instead of being fixed in
+// the code.
 constexpr const char* kEntityHelper =
     "8b 41 08 4c 8b c2 85 c0 75 06 89 02 48 8b c2 c3 8d 50 ff 48 8b 01 48 03 d2 48 8b 88 ?? ?? ?? ?? "
     "8b 04 d1 41 89 00";
 constexpr size_t kEntityTableOffset = 28;  // position of the disp32 in the pattern
+
+// Where the mining function fills its XP event: "mov ecx, [rbp+disp32]" loads the entity id of
+// the player who dug from the function's context. The displacement was 0x14c up to 26430253 and
+// is 0x13c in 27054986, so it is read from here.
+constexpr const char* kMiningEntity =
+    "8b 8d ?? ?? ?? ?? 89 48 08 c6 40 10 05 44 89 78 0c 48 83 c4 68 41 5f 5d c3";
+constexpr size_t kMiningEntityOffset = 2;  // position of the disp32 in the pattern
 
 // Combat XP add in FUN_1400ec5c0 and the call after it (FUN_1400a6dd0, the field update).
 constexpr const char* kCombat = "47 01 3c 88 e8 ?? ?? ?? ?? 4c 8b b5 80 00 00 00";
@@ -200,6 +209,20 @@ bool find_targets(const uint8_t* base, Targets& out, std::string& error) {
         return false;
     }
     out.entity_helper = helpers[0];
+    // Which player dug (the mining hook reads the id from the function's context).
+    std::vector<uintptr_t> diggers = find_all(code, size, parse(kMiningEntity));
+    if (diggers.size() != 1) {
+        std::snprintf(buf, sizeof buf, "mining entity read matched %zu times (need exactly 1), not hooking", diggers.size());
+        error = buf;
+        return false;
+    }
+    std::memcpy(&out.mining_entity, reinterpret_cast<const void*>(diggers[0] + kMiningEntityOffset),
+                sizeof out.mining_entity);
+    if (out.mining_entity < 0x40 || out.mining_entity > 0x400 || out.mining_entity % 4 != 0) {
+        std::snprintf(buf, sizeof buf, "mining entity offset 0x%x looks wrong, not hooking", out.mining_entity);
+        error = buf;
+        return false;
+    }
     // The add helper is whatever both system calls call (the call is the 5 bytes before each
     // return address), and it has to look like the helper's entry.
     uintptr_t helper = call_target(out.knowledge_system_ret - 5);

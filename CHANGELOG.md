@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.7 (2026-12-02)
+
+- Works on server build 27054986 (the game update of 1 December 2026) as well as 26430253,
+  26083076 and 25988414.
+- That update moved the place where the mining code keeps the id of the player who dug. With
+  the old fixed position, mining XP would have gone to the wrong entity or to nobody. The mod
+  now reads that position from the game's own code at start, like the entity table since
+  1.1.5 (which moved again in this build and was found without a change).
+- The selftest checks the new position on all four builds.
+- Checked: every hook site and the code around it compared with build 26430253, selftest on
+  all four builds, start on a Windows server with build 27054986. Not checked yet: sharing
+  with two players in game on the new build.
+
 ## 1.1.6 (2026-11-25)
 
 - `ShareQuestXp` (default 1, so nothing changes): `0` shares no quest XP at all. For servers

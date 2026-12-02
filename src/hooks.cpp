@@ -61,9 +61,10 @@ uint32_t entity_at(uintptr_t address) {
 }
 
 // Mining (FUN_140226c40): add [rcx+rdx*4], r15d; r15d = amount, rbp = the function's context,
-// entity id at context+0x14c (what the game writes into the XP event).
+// entity id at context+mining_entity (what the game writes into the XP event; 0x14c up to
+// 26430253, 0x13c in 27054986, read from the game by scan.cpp).
 void on_mining(SafetyHookContext& ctx) {
-    record("mining", entity_at(ctx.rbp + 0x14c), static_cast<uint32_t>(ctx.r15),
+    record("mining", entity_at(ctx.rbp + g_targets.mining_entity), static_cast<uint32_t>(ctx.r15),
            static_cast<uint8_t>(Source::Mining));
 }
 
