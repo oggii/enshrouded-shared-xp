@@ -10,8 +10,10 @@
   1.1.5 (which moved again in this build and was found without a change).
 - The selftest checks the new position on all four builds.
 - Checked: every hook site and the code around it compared with build 26430253, selftest on
-  all four builds, start on a Windows server with build 27054986. Not checked yet: sharing
-  with two players in game on the new build.
+  all four builds, start on a Windows server with build 27054986. In game on 2 December the
+  mining XP was credited to the right player (seen on my own server with my private build,
+  which uses the same hook and the same offset). Not checked yet: sharing with two players
+  in game on the new build.
 
 ## 1.1.6 (2026-11-25)
 
