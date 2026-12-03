@@ -3,7 +3,7 @@
 All addresses are for `enshrouded_server.exe` of Steam build 25988414 (TimeDateStamp
 1792148062, SizeOfImage 0x1dcf000, image base 0x140000000). RVA = address − 0x140000000.
 
-Builds 26083076 (20 October 2026), 26430253 (early November 2026) and 27054986 (1 December 2026)
+Builds 26083076 (20 October 2026), 26430253 (early November 2026), 27054986 (1 December 2026) and 27094742 (3 December 2026)
 have the same code at each site; only the addresses moved, and two positions the mod reads
 from the game's code at start: the entity table in the ECS world (0x828, 0x830, 0x838) and the
 digging player's entity id in the mining context (0x14c, 0x13c in 27054986) (see `tools/selftest.cpp` for all builds). Three patterns carry wildcards for call targets and
