@@ -17,16 +17,16 @@ in the game's own look ([Nexus](https://www.nexusmods.com/enshrouded/mods/209)),
 **[Quest Catch-Up](https://github.com/oggii/enshrouded-quest-catchup)** gives players who were
 offline or far away the quests they missed.
 
-When a player joins, the server chat shows `Shared XP 1.1.8 is active: ...`, so everybody can
+When a player joins, the server chat shows `Shared XP 1.1.9 is active: ...`, so everybody can
 see in game that the mod is running. After a game update the mod does not support yet, the
-line says `Shared XP 1.1.8 is NOT active: the server was updated ...` instead
+line says `Shared XP 1.1.9 is NOT active: the server was updated ...` instead
 (`AnnounceInChat=0` turns the line off).
 
 ## Compatibility
 
 | | |
 |---|---|
-| Game | Enshrouded 1.0 dedicated server, Steam builds **25988414**, **26083076** (October 2026), **26430253** (November 2026), **27054986** and **27094742** (December 2026) |
+| Game | Enshrouded 1.0 dedicated server, Steam builds **25988414**, **26083076** (October 2026), **26430253** (November 2026), **27054986**, **27094742** and **27235125** (December 2026) |
 | Windows server | tested |
 | Linux server under Wine (Docker image `mornedhels/enshrouded-server:1.7.2-wine`) | tested |
 | Proton-based images | should work with the same override, not tested |
@@ -89,13 +89,13 @@ means the mod is not loaded (check the install) or text chat is off on the serve
 The mod writes `xpshare.log` next to the server exe. After a start it should show:
 
 ```
-xpshare 1.1.8 starting: Enabled=1 Multiplier=1.00 DoubleQuestXp=0 ShareQuestXp=1 ShareCombatXp=0 AnnounceInChat=1 real powrprof loaded
+xpshare 1.1.9 starting: Enabled=1 Multiplier=1.00 DoubleQuestXp=0 ShareQuestXp=1 ShareCombatXp=0 AnnounceInChat=1 real powrprof loaded
 hooked commit_read at ...
 hooked mining      at ...
 hooked knowledge   at ...
 hooked add_helper  at ...
-active on server build 27094742: non-combat XP is shared with every online player
-hooked join_line   at ... (chat line when a player joins: "Shared XP 1.1.8 is active: ...")
+active on server build 27235125: non-combat XP is shared with every online player
+hooked join_line   at ... (chat line when a player joins: "Shared XP 1.1.9 is active: ...")
 ```
 
 With `ShareCombatXp=1` there is one more line, `hooked combat`, and the last line says
